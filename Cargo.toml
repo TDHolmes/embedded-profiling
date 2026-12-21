@@ -1,4 +1,9 @@
+# note that building at the workspace level will not work well since 
+# we have a mix of target architectures. 
+# See https://github.com/rust-lang/cargo/issues/9406
+
 [workspace]
+resolver = "3"
 members = [
     "embedded-profiling",
     "embedded-profiling-proc-macros",

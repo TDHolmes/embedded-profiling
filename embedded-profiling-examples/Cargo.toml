@@ -16,7 +16,7 @@ ep-pin-toggle = { path = "../ep-pin-toggle" }
 ep-dwt = { path = "../ep-dwt" }
 ep-systick = { path = "../ep-systick" }
 
-feather_m4 = { git = "https://github.com/atsamd-rs/atsamd/", features = ["usb", "unproven", "rt"] }
+feather_m4 = { version = "0.18", features = ["usb", "rt"] }
 panic-halt = { version = "0.2", optional = true }
 cortex-m = "0.7"
 heapless = "0.7"

@@ -22,15 +22,15 @@ fn main() -> ! {
 
     #[allow(unused)]
     let mut clocks = GenericClockController::with_external_32kosc(
-        peripherals.GCLK,
-        &mut peripherals.MCLK,
-        &mut peripherals.OSC32KCTRL,
-        &mut peripherals.OSCCTRL,
-        &mut peripherals.NVMCTRL,
+        peripherals.gclk,
+        &mut peripherals.mclk,
+        &mut peripherals.osc32kctrl,
+        &mut peripherals.oscctrl,
+        &mut peripherals.nvmctrl,
     );
     let mut delay = hal::delay::Delay::new(core.SYST, &mut clocks);
 
-    let pins = bsp::Pins::new(peripherals.PORT);
+    let pins = bsp::Pins::new(peripherals.port);
     let mut red_led: bsp::RedLed = pins.d13.into();
     red_led.set_low().ok();
 
@@ -64,7 +64,7 @@ fn main() -> ! {
 #[inline(never)]
 fn profile_target<D>(delay: &mut D)
 where
-    D: hal::ehal::blocking::delay::DelayUs<u32>,
+    D: hal::ehal::delay::DelayNs,
 {
-    delay.delay_us(1234_u32);
+    delay.delay_ns(1234_u32 * 1000_u32);
 }

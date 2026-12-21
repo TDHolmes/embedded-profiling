@@ -34,7 +34,7 @@ pub fn profile_function(_attr: TokenStream, item: TokenStream) -> TokenStream {
         }
     };
 
-    function.block = Box::new(new_body);
+    *function.block = new_body;
 
     (quote! {
         #function
