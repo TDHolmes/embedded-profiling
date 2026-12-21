@@ -1,6 +1,6 @@
 [package]
 name = "embedded-profiling-examples"
-version = "0.0.0"
+version = "0.1.0"
 edition = "2021"
 description = "examples for `embedded-profiling`"
 repository = "https://github.com/TDHolmes/embedded-profiling"

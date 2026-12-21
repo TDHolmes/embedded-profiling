@@ -1,6 +1,6 @@
 [package]
 name = "ep-systick"
-version = "0.2.1"
+version = "0.3.0"
 edition = "2021"
 description = "`embedded-profiling` implementation using systick"
 repository = "https://github.com/TDHolmes/embedded-profiling"
@@ -10,7 +10,7 @@ license = "MIT OR Apache-2.0"
 rust-version = "1.88"
 
 [dependencies]
-embedded-profiling = {version = "^0.3", path = "../embedded-profiling"}
+embedded-profiling = {version = "^0.4", path = "../embedded-profiling"}
 cortex-m = "0.7"
 log = "0.4"
 

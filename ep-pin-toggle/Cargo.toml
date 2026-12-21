@@ -1,6 +1,6 @@
 [package]
 name = "ep-pin-toggle"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 description = "`embedded-profiling` implementation using a GPIO toggle"
 repository = "https://github.com/TDHolmes/embedded-profiling"
@@ -10,7 +10,7 @@ license = "MIT OR Apache-2.0"
 rust-version = "1.88"
 
 [dependencies]
-embedded-profiling = {version = "^0.3", path = "../embedded-profiling"}
+embedded-profiling = {version = "^0.4", path = "../embedded-profiling"}
 embedded-hal = "1"
 
 [dev-dependencies]
