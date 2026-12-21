@@ -3,14 +3,14 @@
 //! This profiler is geared towards systems that have very limited resources and
 //! just want to profile a function via an oscilloscope or logic analyzer. The
 //! analyzer takes any GPIO that implements the
-//! [`OutputPin`](embedded_hal::digital::v2::OutputPin) trait
+//! [`OutputPin`](embedded_hal::digital::OutputPin) trait
 //!
 //! ## Example Usage
 //!
 //!```no_run
 //! # struct MyPin;
 //! # type MyPinError = ();
-//! # impl embedded_hal::digital::v2::OutputPin for MyPin { type Error = ();
+//! # impl embedded_hal::digital::OutputPin for MyPin { type Error = ();
 //! # fn set_low(&mut self) -> Result<(), Self::Error> { Ok(()) }
 //! # fn set_high(&mut self) -> Result<(), Self::Error> { Ok(()) } }
 //! # let pin = MyPin;
@@ -34,7 +34,7 @@
 #![cfg_attr(not(test), no_std)]
 
 use core::cell::RefCell;
-use embedded_hal::digital::v2::OutputPin;
+use embedded_hal::digital::OutputPin;
 use embedded_profiling::{EPInstant, EmbeddedProfiler};
 
 /// Implements [`EmbeddedProfiler`] by toggling the given pin.

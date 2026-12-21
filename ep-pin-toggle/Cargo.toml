@@ -7,11 +7,11 @@ repository = "https://github.com/TDHolmes/embedded-profiling"
 keywords = ["performance", "profiling", "no-std"]
 categories = ["development-tools::profiling", "embedded", "no-std"]
 license = "MIT OR Apache-2.0"
-rust-version = "1.61"
+rust-version = "1.88"
 
 [dependencies]
 embedded-profiling = {version = "^0.3", path = "../embedded-profiling"}
-embedded-hal = "0.2"
+embedded-hal = "1"
 
 [dev-dependencies]
 cortex-m = "0.7"

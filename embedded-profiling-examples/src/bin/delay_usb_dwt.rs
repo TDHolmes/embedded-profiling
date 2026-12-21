@@ -7,7 +7,7 @@ use epe::{bsp, hal, usb_serial, usb_serial_log};
 
 use core::sync::atomic;
 use hal::clock::GenericClockController;
-use hal::pac::{interrupt, CorePeripherals, Peripherals, RTC};
+use hal::pac::{interrupt, CorePeripherals, Peripherals, Rtc};
 use hal::prelude::*;
 use hal::rtc;
 use hal::sleeping_delay::SleepingDelay;
@@ -28,16 +28,16 @@ fn main() -> ! {
     let mut core = CorePeripherals::take().unwrap();
 
     let mut clocks = GenericClockController::with_internal_32kosc(
-        peripherals.GCLK,
-        &mut peripherals.MCLK,
-        &mut peripherals.OSC32KCTRL,
-        &mut peripherals.OSCCTRL,
-        &mut peripherals.NVMCTRL,
+        peripherals.gclk,
+        &mut peripherals.mclk,
+        &mut peripherals.osc32kctrl,
+        &mut peripherals.oscctrl,
+        &mut peripherals.nvmctrl,
     );
 
     // Configure the RTC. a 1024 Hz clock is configured for us when enabling our
     // main clock
-    let timer = rtc::Rtc::count32_mode(peripherals.RTC, 1024.hz(), &mut peripherals.MCLK);
+    let timer = rtc::Rtc::count32_mode(peripherals.rtc, 1024.Hz(), &mut peripherals.mclk);
     let mut sleeping_delay = SleepingDelay::new(timer, &INTERRUPT_FIRED);
 
     // enable interrupts
@@ -46,16 +46,16 @@ fn main() -> ! {
         NVIC::unmask(interrupt::RTC);
     }
 
-    let pins = bsp::Pins::new(peripherals.PORT);
+    let pins = bsp::Pins::new(peripherals.port);
     let mut red_led: bsp::RedLed = pins.d13.into();
 
     // initialize USB stuff
     let bus_allocator = bsp::usb_allocator(
         pins.usb_dm,
         pins.usb_dp,
-        peripherals.USB,
+        peripherals.usb,
         &mut clocks,
-        &mut peripherals.MCLK,
+        &mut peripherals.mclk,
     );
     usb_serial::init(&mut core.NVIC, bus_allocator);
     usb_serial_log::init().ok();
@@ -105,11 +105,11 @@ fn RTC() {
     // Let the sleepingtimer know that the interrupt fired, and clear it
     INTERRUPT_FIRED.store(true, atomic::Ordering::Release);
     unsafe {
-        RTC::ptr()
+        Rtc::ptr()
             .as_ref()
             .unwrap()
             .mode0()
-            .intflag
-            .modify(|_, w| w.cmp0().set_bit());
+            .intflag()
+            .modify(|_, w| w.cmp0().clear_bit());
     }
 }

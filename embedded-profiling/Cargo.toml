@@ -7,14 +7,14 @@ repository = "https://github.com/TDHolmes/embedded-profiling"
 keywords = ["performance", "profiling", "no-std"]
 categories = ["development-tools::profiling", "embedded", "no-std"]
 license = "MIT OR Apache-2.0"
-rust-version = "1.57"
+rust-version = "1.88"
 
 [dependencies]
 fugit = ">=0.3.3,<0.4"
 embedded-profiling-proc-macros = { path = "../embedded-profiling-proc-macros", version = "0.2", optional = true }
 
 [dev-dependencies]
-serial_test = "0.9"
+serial_test = "3.5"
 
 [features]
 default = []

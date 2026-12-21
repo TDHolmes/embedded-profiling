@@ -37,11 +37,13 @@ impl<'a> UsbSerial<'a> {
             USB_ALLOCATOR.as_ref().unwrap()
         };
         let usb_serial = SerialPort::new(usb_allocator);
-        let usb_dev = UsbDeviceBuilder::new(usb_allocator, UsbVidPid(0x16c0, 0x27dd))
+        let usb_string = StringDescriptors::new(LangID::EN)
             .manufacturer("embedded-profiling")
             .product("EP-example")
-            .serial_number("EP1")
+            .serial_number("EP1");
+        let usb_dev = UsbDeviceBuilder::new(usb_allocator, UsbVidPid(0x16c0, 0x27dd))
             .device_class(USB_CLASS_CDC)
+            .strings(&[usb_string]).unwrap()
             .build();
 
         // Safety:
