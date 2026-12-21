@@ -35,9 +35,9 @@ impl log::Log for UsbSerialLogger {
             let level = record.level();
             if level == Level::Info {
                 // leave INFO prefix off for expected normal output
-                usb_serial::get(|_| serial_write!("{}\n", record.args()));
+                usb_serial::get(|_| serial_write!("{}\r\n", record.args()));
             } else {
-                usb_serial::get(|_| serial_write!("{}: {}\n", record.level(), record.args()));
+                usb_serial::get(|_| serial_write!("{}: {}\r\n", record.level(), record.args()));
             }
         }
     }
