@@ -14,7 +14,7 @@ quote = { version = "1.0", default-features = false }
 syn = { version = "3.0", features = ["full"] }
 
 [dev-dependencies]
-embedded-profiling = { path = "../embedded-profiling", version = "^0.4", features = ["proc-macros"] }
+embedded-profiling = { path = "../embedded-profiling", features = ["proc-macros"] } # version = "^0.4",
 serial_test = "3.5"
 
 [lib]
