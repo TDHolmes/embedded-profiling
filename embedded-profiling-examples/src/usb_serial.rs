@@ -25,6 +25,7 @@ const USB_INTERRUPTS: [interrupt; 3] = [
 /// not directly used by our code.
 static mut USB_ALLOCATOR: Option<UsbBusAllocator<UsbBus>> = None;
 /// Our global singleton for USB serial communication. Accessed via `usb_serial::get`
+#[allow(static_mut_refs)]
 static mut USB_SERIAL: Option<UsbSerial> = None;
 /// Once we see our first user interaction, we set this to true
 static USER_PRESENT: atomic::AtomicBool = atomic::AtomicBool::new(false);
@@ -32,6 +33,7 @@ static USER_PRESENT: atomic::AtomicBool = atomic::AtomicBool::new(false);
 impl<'a> UsbSerial<'a> {
     /// Initializes everything we need for USB serial communication
     fn init(nvic: &mut NVIC, usb_allocator: UsbBusAllocator<UsbBus>) {
+        #[allow(static_mut_refs)]
         let usb_allocator = unsafe {
             USB_ALLOCATOR = Some(usb_allocator);
             USB_ALLOCATOR.as_ref().unwrap()
@@ -139,6 +141,7 @@ where
     T: Fn(&'static mut UsbSerial) -> R,
 {
     usb_free(|_| unsafe {
+        #[allow(static_mut_refs)]
         let usb_serial = USB_SERIAL.as_mut().expect("UsbSerial not initialized");
         borrower(usb_serial)
     })
@@ -195,6 +198,7 @@ fn poll_usb() {
     // Only interrupt handler that accesses it. thread access is only done
     // while interrupts are disabled.
     unsafe {
+        #[allow(static_mut_refs)]
         if let Some(serial) = USB_SERIAL.as_mut() {
             let data_available = serial.poll();
             if data_available {
