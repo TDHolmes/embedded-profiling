@@ -45,7 +45,8 @@ impl<'a> UsbSerial<'a> {
             .serial_number("EP1");
         let usb_dev = UsbDeviceBuilder::new(usb_allocator, UsbVidPid(0x16c0, 0x27dd))
             .device_class(USB_CLASS_CDC)
-            .strings(&[usb_string]).unwrap()
+            .strings(&[usb_string])
+            .unwrap()
             .build();
 
         // Safety:

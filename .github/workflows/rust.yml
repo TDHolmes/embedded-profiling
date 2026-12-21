@@ -43,11 +43,11 @@ jobs:
 
       - name: Verify MSRV
         run: |
-          cargo msrv --verify --path ./embedded-profiling -- cargo check
-          cargo msrv --verify --path ./embedded-profiling-proc-macros -- cargo check
-          cargo msrv --verify --path ./ep-pin-toggle -- cargo check
-          cargo msrv --verify --path ./ep-systick -- cargo check
-          cargo msrv --verify --path ./ep-dwt -- cargo check
+          cargo msrv verify --path ./embedded-profiling -- cargo check
+          cargo msrv verify --path ./embedded-profiling-proc-macros -- cargo check
+          cargo msrv verify --path ./ep-pin-toggle -- cargo check
+          cargo msrv verify --path ./ep-systick -- cargo check
+          cargo msrv verify --path ./ep-dwt -- cargo check
 
   build:
     runs-on: ubuntu-latest
