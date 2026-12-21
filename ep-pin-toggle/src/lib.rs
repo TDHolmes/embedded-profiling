@@ -9,8 +9,9 @@
 //!
 //!```no_run
 //! # struct MyPin;
-//! # type MyPinError = ();
-//! # impl embedded_hal::digital::OutputPin for MyPin { type Error = ();
+//! # type MyPinError = core::convert::Infallible;
+//! # impl embedded_hal::digital::ErrorType for MyPin { type Error = core::convert::Infallible; }
+//! # impl embedded_hal::digital::OutputPin for MyPin {
 //! # fn set_low(&mut self) -> Result<(), Self::Error> { Ok(()) }
 //! # fn set_high(&mut self) -> Result<(), Self::Error> { Ok(()) } }
 //! # let pin = MyPin;

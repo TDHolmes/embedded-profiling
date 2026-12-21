@@ -38,9 +38,11 @@ mod test {
 
     fn set_profiler() {
         INIT_PROFILER.call_once(|| unsafe {
+            #[allow(static_mut_refs)]
             if TEST_PROFILER.is_none() {
                 TEST_PROFILER = Some(TestEP::new());
             }
+            #[allow(static_mut_refs)]
             embedded_profiling::set_profiler(TEST_PROFILER.as_ref().unwrap()).unwrap();
         });
     }
@@ -48,6 +50,7 @@ mod test {
     /// super unsafe unless our tests are run serially, which we should do anyways
     fn set_expected_fn_name(expected_name: &str) {
         unsafe {
+            #[allow(static_mut_refs)]
             TEST_PROFILER
                 .as_mut()
                 .unwrap()

@@ -318,9 +318,11 @@ mod test {
 
     fn set_profiler() {
         INIT_PROFILER.call_once(|| unsafe {
+            #[allow(static_mut_refs)]
             if MOCK_PROFILER.is_none() {
                 MOCK_PROFILER = Some(StdMockProfiler::default());
             }
+            #[allow(static_mut_refs)]
             super::set_profiler(MOCK_PROFILER.as_ref().unwrap()).unwrap();
         });
     }
@@ -391,6 +393,7 @@ mod test {
         delay_25ms();
 
         // check if our functions were called and if the order is right
+        #[allow(static_mut_refs)]
         let stats = unsafe { &MOCK_PROFILER.as_ref().unwrap().funcs_called };
         let at_start_was_called = stats.at_start.called.load(SeqCst);
         let read_clock_was_called = stats.read_clock.called.load(SeqCst);
