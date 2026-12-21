@@ -8,7 +8,7 @@ keywords = ["performance", "profiling", "no-std"]
 license = "MIT OR Apache-2.0"
 rust-version = "1.88"
 categories = ["development-tools::profiling"]
-readme = "# Embedded Profiling Examples"
+readme = "README.md"
 
 [dependencies]
 embedded-profiling = { path = "../embedded-profiling", features = ["proc-macros"] }
