@@ -15,7 +15,7 @@ syn = { version = "3.0", features = ["full"] }
 
 [dev-dependencies]
 embedded-profiling = { path = "../embedded-profiling", version = "^0.4", features = ["proc-macros"] }
-serial_test = "3.5"
+serial_test = "4.0"
 
 [lib]
 proc-macro=true
