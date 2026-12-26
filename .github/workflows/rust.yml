@@ -22,7 +22,7 @@ jobs:
           target: thumbv7em-none-eabihf
 
       - name: Checkout Sources
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Cache Cargo Dependencies
         uses: actions/cache@v6
@@ -65,7 +65,7 @@ jobs:
           target: thumbv7em-none-eabihf
 
       - name: Checkout Sources
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Cache Cargo Dependencies
         uses: actions/cache@v6
@@ -107,7 +107,7 @@ jobs:
           components: clippy, rustfmt
 
       - name: Checkout Sources
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Cache Cargo Dependencies
         uses: actions/cache@v6
