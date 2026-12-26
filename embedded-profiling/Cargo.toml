@@ -10,7 +10,7 @@ license = "MIT OR Apache-2.0"
 rust-version = "1.88"
 
 [dependencies]
-fugit = ">=0.3.3,<0.4"
+fugit = ">=0.3.3, <0.7"
 embedded-profiling-proc-macros = { path = "../embedded-profiling-proc-macros", version = "0.3", optional = true }
 
 [dev-dependencies]
